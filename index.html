@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Otel Yorumları</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <p class="eyebrow">Keşfet &amp; Paylaş</p>
+      <h1>Gerçek deneyimlerden ilham alın</h1>
+      <p class="subhead">Konakladığınız oteller hakkında yorum yapın, yeni yerler keşfedin ve diğer gezginlerin deneyimlerinden yararlanın.</p>
+      <div class="hero__actions">
+        <button class="btn btn--primary" id="cta-add">Yorum Yaz</button>
+        <button class="btn btn--ghost" id="cta-explore">En iyi oteller</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cards" id="featured-hotels">
+      <div class="section-header">
+        <h2>Öne çıkan oteller</h2>
+        <p>Topluluk tarafından en çok beğenilen ve hakkında konuşulan oteller.</p>
+      </div>
+      <div class="card-grid" id="hotel-grid"></div>
+    </section>
+
+    <section class="reviews" id="reviews">
+      <div class="section-header">
+        <div>
+          <h2>Son yorumlar</h2>
+          <p>Topluluktan en yeni deneyimler.</p>
+        </div>
+        <div class="filters">
+          <label for="filter-hotel">Otel:</label>
+          <select id="filter-hotel">
+            <option value="all">Hepsi</option>
+          </select>
+        </div>
+      </div>
+      <div class="review-list" id="review-list"></div>
+    </section>
+  </main>
+
+  <section class="cta-block">
+    <div class="cta-card">
+      <div>
+        <p class="eyebrow">Topluluğa katıl</p>
+        <h3>Deneyimini paylaş, diğer gezginlere ilham ol</h3>
+        <p>Gerçek bilgiler, samimi yorumlar ve keşfedilecek yeni rotalar seni bekliyor.</p>
+      </div>
+      <button class="btn btn--primary" id="cta-add-bottom">Yorum Ekle</button>
+    </div>
+  </section>
+
+  <dialog id="review-dialog">
+    <form method="dialog" class="dialog-form" id="review-form">
+      <div class="dialog-header">
+        <h3>Yeni yorum ekle</h3>
+        <button type="button" class="icon-button" id="close-dialog" aria-label="Kapat">
+          <span>&times;</span>
+        </button>
+      </div>
+
+      <label class="field">
+        <span>Otel</span>
+        <input type="text" id="hotel-name" name="hotel" required placeholder="Otel adı" />
+      </label>
+
+      <label class="field">
+        <span>Başlık</span>
+        <input type="text" id="review-title" name="title" required placeholder="Deneyiminizi özetleyin" />
+      </label>
+
+      <label class="field">
+        <span>Değerlendirme</span>
+        <div class="rating" id="rating"></div>
+      </label>
+
+      <label class="field">
+        <span>Yorum</span>
+        <textarea id="review-text" name="text" rows="4" required placeholder="Neyi sevdiniz, ne geliştirilebilir?"></textarea>
+      </label>
+
+      <div class="dialog-actions">
+        <button class="btn btn--ghost" type="button" id="cancel-dialog">Vazgeç</button>
+        <button class="btn btn--primary" type="submit">Yorumu kaydet</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
